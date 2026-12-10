@@ -5,8 +5,8 @@
 // https://pokerdata.io/api/mcp and writes the reply to stdout. The server
 // does all the work; this file only exists for MCP clients that speak stdio.
 //
-// POKERDATA_API_KEY  optional pdk_ key. Without it, the tool list and the
-//                    free 6-max NL cash preflop tools still work.
+// POKERDATA_API_KEY  pdk_ key (the free Starter key works). Required: without
+//                    it the server answers every request with a sign-in prompt.
 // POKERDATA_MCP_URL  optional override of the endpoint.
 
 "use strict";

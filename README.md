@@ -9,8 +9,9 @@ Point Claude, Cursor or any MCP client at it and ask "what does UTG open at
 solver's real frequencies and EVs, not a guess.
 
 - **Endpoint:** `https://pokerdata.io/api/mcp` (Streamable HTTP, stateless)
-- **Auth is optional (partial auth):** without a key or sign-in, the tool
-  list, the coverage and docs tools, and 10 strategy answers a day work
+- **Sign-in is required:** sign in with your PokerData account (Claude and
+  other OAuth clients ask when you add the URL) or send a `pdk_` key.
+  Requests without either get a sign-in prompt.
 - **Strategy data:** a `pdk_` key from [pokerdata.io/app/api](https://pokerdata.io/app/api).
   A free Starter key (25 calls or 50 MB a month, no card) unlocks every data
   tool. Claude and other OAuth clients can sign in instead of pasting a key.
@@ -111,7 +112,7 @@ Python, client configs, REST) and a smoke test, all with captured responses.
 
 | Group | Tools | Key |
 |---|---|---|
-| Coverage and docs | `get_started`, `list_games`, `list_postflop_packs`, `list_datasets`, `get_tree_docs` | Not needed |
+| Coverage and docs | `get_started`, `list_games`, `list_postflop_packs`, `list_datasets`, `get_tree_docs` | Any key or sign-in; free |
 | Preflop | `get_range`, `get_node`, `list_spots`, `get_config`, `get_range_metadata` | Needed, 6-max NL included; the free Starter key works |
 | Postflop | `get_postflop_node`, `get_postflop_range` | Needed |
 | Coaching | `explain_combo`, `get_board_report`, `compare_strategies` | Needed |
@@ -132,7 +133,6 @@ schema and behaviour annotations — exactly as the server returns it from
 
 | Plan | Price | What you get |
 |---|---|---|
-| No key | Free | Tool list, coverage and docs tools |
 | Starter | Free key, no card | Every data tool, 25 calls or 50 MB a month. Personal use |
 | Hobbyist | $10/month | Every data tool, 10,000 calls or 200 MB a month, 5 requests a second. Personal use |
 | Pro | $100/month | Every game and all postflop, 250,000 calls or 5 GB a month. Personal use |

@@ -17,7 +17,7 @@
     "url": "https://github.com/hft-studio/pokerdata-mcp",
     "source": "github"
   },
-  "version": "1.0.5",
+  "version": "1.0.6",
   "remotes": [
     {
       "type": "streamable-http",
@@ -25,8 +25,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional (partial auth). Without it: the tool list, the coverage and docs tools, and 10 strategy answers a day. A pdk_ API key from https://pokerdata.io/app/api (free Starter key works) or OAuth sign-in raises the limits and unlocks your uploaded hands.",
-          "isRequired": false,
+          "description": "Required. Sign in with your PokerData account (OAuth) or send a pdk_ API key from https://pokerdata.io/app/api; the free Starter key (no card) works. Requests without either get a sign-in prompt.",
+          "isRequired": true,
           "isSecret": true
         }
       ]
@@ -36,15 +36,15 @@
     {
       "registryType": "npm",
       "identifier": "pokerdata-mcp",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "POKERDATA_API_KEY",
-          "description": "Optional (partial auth). Without it: the tool list, the coverage and docs tools, and 10 strategy answers a day. A pdk_ API key from https://pokerdata.io/app/api (free Starter key works) raises the limits and unlocks your uploaded hands.",
-          "isRequired": false,
+          "description": "Required. A pdk_ API key from https://pokerdata.io/app/api; the free Starter key (no card) works. Without it the server answers with a sign-in prompt.",
+          "isRequired": true,
           "isSecret": true
         }
       ]
