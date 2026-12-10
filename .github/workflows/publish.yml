@@ -27,10 +27,18 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         run: test "$(jq -r .version server.json)" = "${GITHUB_REF#refs/tags/v}"
 
+      # Sign-in is required (Dec 2026): a request without a key must get the
+      # OAuth challenge, a 401 with a WWW-Authenticate header.
       - name: Smoke-test the hosted server
         run: |
-          printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' \
-            | node bin/pokerdata-mcp.js | jq -e '.result.tools | length > 0'
+          curl -s -o /dev/null -D headers.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+            https://pokerdata.io/api/mcp > status.txt
+          cat status.txt headers.txt
+          test "$(cat status.txt)" = 401
+          grep -qi '^www-authenticate:' headers.txt
 
       - name: Wait for the npm version to appear
         run: |

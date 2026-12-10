@@ -3,8 +3,8 @@
 PokerData is a hosted MCP server. There is nothing to build or run locally.
 
 1. Add the remote server `https://pokerdata.io/api/mcp` (Streamable HTTP).
-2. Strategy tools need a key. Without one, only the tool list and the
-   coverage and docs tools answer. If the user has a `pdk_` key from
+2. Every request needs sign-in or a key. Without one, the server answers
+   with an OAuth sign-in prompt. If the user has a `pdk_` key from
    https://pokerdata.io/app/api (a free Starter key: 25 calls a month, no
    card), send it as `Authorization: Bearer pdk_…`. OAuth clients such as
    Claude can sign in instead. Never invent a key; if the user has none,
@@ -23,7 +23,7 @@ PokerData is a hosted MCP server. There is nothing to build or run locally.
 }
 ```
 
-Leave out `env` when there is no key yet. Node 18 or later is required.
+The bridge needs a key: get the free Starter key first. Node 18 or later is required.
 
 ## Check it works
 
