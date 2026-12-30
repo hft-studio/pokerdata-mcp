@@ -163,6 +163,26 @@ board (`list_postflop_packs` with a `pack`) and omitted where the solve does
 not carry it. No preflop dataset publishes exploitability, convergence or
 iteration counts, so no tool returns one.
 
+## Use the bridge from Node
+
+The package is an ES module with TypeScript types, so you can run the
+bridge inside your own process instead of spawning `npx`:
+
+```js
+import { forwardLine, runBridge } from "pokerdata-mcp";
+
+// One request:
+const reply = await forwardLine(
+  JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+  { key: process.env.POKERDATA_API_KEY },
+);
+
+// Or bridge any pair of streams (defaults to stdin/stdout):
+await runBridge({ key: process.env.POKERDATA_API_KEY });
+```
+
+`npm test` runs the package's tests (Node 18+, no dependencies).
+
 ## Related
 
 - [pokerdata.io](https://pokerdata.io): download the raw solver packs, browse ranges free
