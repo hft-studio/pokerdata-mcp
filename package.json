@@ -1,16 +1,32 @@
 {
   "name": "pokerdata-mcp",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "GTO poker solver data: NLHE/PLO preflop ranges, postflop strategy, EV. Free Starter key.",
   "mcpName": "io.github.hft-studio/pokerdata",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "pokerdata-mcp": "bin/pokerdata-mcp.js"
   },
   "files": [
     "bin",
+    "lib",
+    "test",
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "engines": {
     "node": ">=18"
   },
@@ -31,6 +47,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hft-studio/pokerdata-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hft-studio/pokerdata-mcp/issues"
   },
   "license": "MIT",
   "author": "HFT Studio LLC"
